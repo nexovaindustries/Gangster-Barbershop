@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GANGSTER BARBERSHOP | Arequipa - Barbería Premium</title>
+<meta name="description" content="Gangster Barbershop Arequipa. Barbería premium con servicios de corte, coloración, tratamientos faciales y más. Calle Amazonas 220. Reserva ahora.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "background": "#0a0a0a",
+                    "primary": "#ffffff",
+                    "secondary": "#b8c8da",
+                    "accent": "#c9a96e",
+                    "surface": "#0a0a0a",
+                    "surface-container": "#141414",
+                    "surface-container-low": "#111111",
+                    "surface-container-high": "#1e1e1e",
+                    "surface-container-highest": "#2a2a2a",
+                    "on-surface": "#e2e2e2",
+                    "on-surface-variant": "#9a9a9a",
+                    "outline": "#555555",
+                    "outline-variant": "#333333",
+                },
+                fontFamily: {
+                    headline: ["Space Grotesk"],
+                    body: ["Manrope"],
+                },
+                borderRadius: {
+                    DEFAULT: "0px",
+                    lg: "0px",
+                    xl: "0px",
+                    full: "9999px",
+                },
+            },
+        },
+    }
+</script>
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+        background-color: #0a0a0a;
+        color: #e2e2e2;
+        font-family: 'Manrope', sans-serif;
+        overflow-x: hidden;
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+        from { opacity: 0; transform: translateX(-60px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+        50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    @keyframes borderGlow {
+        0%, 100% { border-color: rgba(184,200,218,0.15); }
+        50% { border-color: rgba(184,200,218,0.4); }
+    }
+
+    .animate-fade-up { animation: fadeInUp 0.8s ease-out both; }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out both; }
+    .animate-slide-left { animation: slideInLeft 0.7s ease-out both; }
+    .animate-scale-in { animation: scaleIn 0.6s ease-out both; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── Gradients ─── */
+    .razor-edge-gradient {
+        background: linear-gradient(135deg, #ffffff 0%, #b8c8da 50%, #8aa0b8 100%);
+    }
+    .gold-gradient {
+        background: linear-gradient(135deg, #c9a96e 0%, #f0d89c 50%, #c9a96e 100%);
+    }
+    .glass-dark {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+    }
+
+    /* ─── Marquee ─── */
+    .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ─── WhatsApp Button ─── */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 100px;
+        right: 24px;
+        z-index: 999;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #25D366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulseGlow 2s ease-in-out infinite;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .whatsapp-float:hover {
+        transform: scale(1.12);
+        box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+    }
+    @media (min-width: 768px) {
+        .whatsapp-float { bottom: 32px; right: 32px; width: 64px; height: 64px; }
+    }
+
+    /* ─── Gallery ─── */
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item img {
+        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+    }
+    .gallery-item:hover img {
+        transform: scale(1.08);
+        filter: brightness(1.1);
+    }
+    .gallery-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    /* ─── Service Card Hover ─── */
+    .service-card {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border: 1px solid transparent;
+    }
+    .service-card:hover {
+        border-color: rgba(184,200,218,0.2);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Menu Drawer ─── */
+    .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    .drawer-overlay.active { opacity: 1; pointer-events: all; }
+    .drawer-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 320px;
+        max-width: 85vw;
+        height: 100vh;
+        background: #0a0a0a;
+        z-index: 101;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-right: 1px solid rgba(255,255,255,0.06);
+        overflow-y: auto;
+    }
+    .drawer-panel.active { transform: translateX(0); }
+
+    /* ─── Smooth scroll ─── */
+    html { scroll-behavior: smooth; }
+
+    /* ─── Image lightbox ─── */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0,0,0,0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        cursor: zoom-out;
+    }
+    .lightbox.active { opacity: 1; pointer-events: all; }
+    .lightbox img {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+        border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+    /* ─── Border glow animation ─── */
+    .border-glow { animation: borderGlow 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- LIGHTBOX -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Imagen ampliada de Gangster Barbershop"/>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MOBILE DRAWER -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<nav class="drawer-panel" id="drawer-panel">
+    <div class="p-8">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="font-headline font-black text-2xl text-white tracking-tighter uppercase">GANGSTER</h2>
+            <button onclick="closeDrawer()" class="text-white/60 hover:text-white transition-colors" aria-label="Cerrar menú">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+        <div class="space-y-1">
+            <a href="#servicios" onclick="closeDrawer()" class="block py-4 px-4 font-headline font-bold text-sm text-white uppercase tracking-widest hover:bg-white/5 transition-colors">Servicios</a>
+            <a href="#galeria" onclick="closeDrawer()" class="block py-4 px-4 font-headline font-bold text-sm text-white/60 uppercase tracking-widest hover:bg-white/5 hover:text-white transition-colors">Galería</a>
+            <a href="#nosotros" onclick="closeDrawer()" class="block py-4 px-4 font-headline font-bold text-sm text-white/60 uppercase tracking-widest hover:bg-white/5 hover:text-white transition-colors">Nosotros</a>
+            <a href="#contacto" onclick="closeDrawer()" class="block py-4 px-4 font-headline font-bold text-sm text-white/60 uppercase tracking-widest hover:bg-white/5 hover:text-white transition-colors">Contacto</a>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/10">
+            <p class="text-xs text-white/40 uppercase tracking-widest mb-6 font-headline font-bold">Síguenos</p>
+            <div class="flex gap-4">
+                <a href="https://www.instagram.com/gangsterbarbershoparequipa/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-secondary hover:text-secondary transition-all" aria-label="Instagram">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/GangsterBarbershopAqp/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-secondary hover:text-secondary transition-all" aria-label="Facebook">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="mt-8">
+            <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="block w-full py-4 bg-[#25D366] text-white text-center font-headline font-black text-xs uppercase tracking-widest hover:bg-[#20bd5a] transition-colors">
+                💬 RESERVAR POR WHATSAPP
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TOP NAVIGATION -->
+<!-- ═══════════════════════════════════════════ -->
+<header class="fixed top-0 w-full z-50 glass-dark border-b border-white/5" id="main-header">
+    <div class="max-w-7xl mx-auto h-16 flex justify-between items-center px-6">
+        <div class="flex items-center gap-4">
+            <button onclick="openDrawer()" class="md:hidden text-white" aria-label="Abrir menú">
+                <span class="material-symbols-outlined cursor-pointer">menu</span>
+            </button>
+            <a href="#" class="font-headline font-black tracking-[-0.04em] text-white text-2xl uppercase">GANGSTER</a>
+        </div>
+        <nav class="hidden md:flex gap-8 items-center">
+            <a class="font-headline font-bold text-white border-b-2 border-white uppercase text-xs tracking-widest" href="#servicios">SERVICIOS</a>
+            <a class="font-headline font-bold text-slate-400 hover:text-white transition-colors uppercase text-xs tracking-widest" href="#galeria">GALERÍA</a>
+            <a class="font-headline font-bold text-slate-400 hover:text-white transition-colors uppercase text-xs tracking-widest" href="#nosotros">NOSOTROS</a>
+            <a class="font-headline font-bold text-slate-400 hover:text-white transition-colors uppercase text-xs tracking-widest" href="#contacto">CONTACTO</a>
+        </nav>
+        <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 bg-white text-black px-5 py-2.5 font-headline font-black text-[10px] uppercase tracking-widest hover:bg-secondary transition-colors">
+            <span class="material-symbols-outlined text-sm">event_available</span>
+            RESERVAR
+        </a>
+        <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="md:hidden" aria-label="Reservar cita">
+            <span class="material-symbols-outlined text-white cursor-pointer">content_cut</span>
+        </a>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- WHATSAPP FLOATING BUTTON -->
+<!-- ═══════════════════════════════════════════ -->
+<a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp" id="whatsapp-btn">
+    <svg width="32" height="32" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MAIN CONTENT -->
+<!-- ═══════════════════════════════════════════ -->
+<main class="pt-16 pb-24 md:pb-12">
+
+    <!-- ─── HERO ─── -->
+    <section class="relative min-h-[90vh] flex items-end overflow-hidden">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0">
+            <img src="img/fachada-frontal.jpeg" alt="Fachada de Gangster Barbershop Arequipa" class="w-full h-full object-cover opacity-40" loading="eager"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/80 to-transparent"></div>
+        </div>
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+            <p class="font-headline font-bold text-secondary tracking-[0.3em] text-[10px] uppercase mb-6 animate-fade-up" style="animation-delay: 0.2s">#RESPIRA Y SONRÍE</p>
+            <h1 class="font-headline font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white leading-[0.9] tracking-tighter uppercase mb-8 animate-fade-up" style="animation-delay: 0.4s">
+                EL FILO DE<br/>LA NAVAJA.
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-4 animate-fade-up" style="animation-delay: 0.7s">
+                <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="razor-edge-gradient text-black px-10 py-4 font-headline font-black uppercase tracking-widest text-xs text-center hover:brightness-110 transition-all inline-flex items-center justify-center gap-3" id="hero-reservar-btn">
+                    <span class="material-symbols-outlined text-lg">event_available</span>
+                    RESERVAR AHORA
+                </a>
+                <a href="#servicios" class="border border-white/30 text-white px-10 py-4 font-headline font-black uppercase tracking-widest text-xs text-center hover:bg-white hover:text-black transition-all inline-flex items-center justify-center gap-3" id="hero-servicios-btn">
+                    <span class="material-symbols-outlined text-lg">content_cut</span>
+                    VER SERVICIOS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MARQUEE STRIP ─── -->
+    <div class="border-y border-white/5 py-4 overflow-hidden bg-surface-container-low">
+        <div class="marquee-track">
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">GANGSTER BARBERSHOP</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">CORTES PREMIUM</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">AREQUIPA</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">COLORACIÓN</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">TRATAMIENTOS FACIALES</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">GANGSTER BARBERSHOP</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">CORTES PREMIUM</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">AREQUIPA</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">COLORACIÓN</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+            <span class="font-headline font-black text-white/10 text-lg uppercase tracking-[0.3em] whitespace-nowrap px-8">TRATAMIENTOS FACIALES</span>
+            <span class="text-secondary/20 text-lg">✦</span>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SERVICES -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="servicios" class="max-w-7xl mx-auto px-6 pt-24 space-y-28">
+
+        <!-- ─── Category 1: Experiencias Elite ─── -->
+        <section class="reveal">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <h2 class="font-headline font-black text-4xl md:text-5xl text-white uppercase tracking-tighter">01. Experiencias Elite</h2>
+                <div class="text-right">
+                    <span class="text-secondary font-headline font-bold text-xs tracking-widest uppercase">Selección Premium</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-px bg-outline-variant/20">
+                <!-- Featured Service -->
+                <div class="lg:col-span-7 bg-surface-container-low p-8 md:p-12 border-l-4 border-white service-card">
+                    <div class="flex justify-between items-start mb-6 flex-wrap gap-4">
+                        <span class="bg-secondary text-black px-3 py-1 font-headline font-bold text-[10px] uppercase tracking-widest">Experiencia Signature</span>
+                        <span class="font-headline font-bold text-3xl text-white">150 PEN</span>
+                    </div>
+                    <h3 class="font-headline font-bold text-3xl text-white uppercase mb-4">EXPERIENCIA GANGSTER</h3>
+                    <p class="font-body text-on-surface-variant text-sm leading-relaxed mb-8 max-w-lg">Nuestro tratamiento supremo. Incluye esculpido de cabello premium, afeitado tradicional con toalla caliente, ritual de rejuvenecimiento facial y peinado ejecutivo. Una inmersión total de 100 minutos en el lujo.</p>
+                    <div class="flex items-center gap-6 mb-10">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+                            <span class="text-xs font-bold text-white uppercase">1h 40min</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20la%20EXPERIENCIA%20GANGSTER%20(150%20PEN)" target="_blank" rel="noopener noreferrer" class="razor-edge-gradient text-black w-full md:w-auto px-12 py-4 font-headline font-black uppercase tracking-widest hover:brightness-110 transition-all text-xs inline-block text-center" id="btn-experiencia-gangster">RESERVAR EXPERIENCIA</a>
+                </div>
+                <div class="lg:col-span-5 grid grid-rows-2 gap-px bg-outline-variant/20">
+                    <div class="bg-surface-container p-8 hover:bg-surface-container-high transition-colors group service-card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-headline font-bold text-xl text-white uppercase">GANGSTER GOLDEN</h4>
+                            <span class="font-headline font-bold text-xl text-white">85 PEN</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-6 uppercase tracking-widest">1h 20min • Estándar de Oro en Precisión</p>
+                        <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20GANGSTER%20GOLDEN%20(85%20PEN)" target="_blank" rel="noopener noreferrer" class="text-white font-headline font-bold text-[10px] tracking-widest uppercase flex items-center gap-2 group-hover:gap-4 transition-all hover:text-secondary">
+                            RESERVAR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="bg-surface-container p-8 hover:bg-surface-container-high transition-colors group service-card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-headline font-bold text-xl text-white uppercase">GANGSTER PRO</h4>
+                            <span class="font-headline font-bold text-xl text-white">65 PEN</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-6 uppercase tracking-widest">1h 20min • Cuidado Profesional</p>
+                        <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20GANGSTER%20PRO%20(65%20PEN)" target="_blank" rel="noopener noreferrer" class="text-white font-headline font-bold text-[10px] tracking-widest uppercase flex items-center gap-2 group-hover:gap-4 transition-all hover:text-secondary">
+                            RESERVAR <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Category 2: Cortes & Estilo ─── -->
+        <section class="reveal">
+            <div class="flex items-center gap-8 mb-12">
+                <h2 class="font-headline font-black text-4xl md:text-5xl text-white uppercase tracking-tighter shrink-0">02. Cortes &amp; Estilo</h2>
+                <div class="h-px w-full bg-outline-variant/30"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Gangster Premium -->
+                <div class="bg-surface-container-low flex flex-col h-full service-card reveal reveal-delay-1">
+                    <div class="aspect-[4/5] overflow-hidden gallery-item cursor-pointer" onclick="openLightbox('img/salon-principal.jpeg')">
+                        <img alt="Sala principal Gangster Barbershop - Corte Premium" class="w-full h-full object-cover" src="img/salon-principal.jpeg" loading="lazy"/>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-headline font-bold text-xl text-white leading-tight uppercase">GANGSTER PREMIUM</h4>
+                            <span class="text-white font-headline font-bold">50 PEN</span>
+                        </div>
+                        <p class="font-body text-on-surface-variant text-xs mb-8 uppercase tracking-wider">55 min • Tijeras y Máquinas Avanzadas</p>
+                        <div class="mt-auto pt-8 border-t border-outline-variant/20 flex justify-between items-center">
+                            <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20GANGSTER%20PREMIUM%20(50%20PEN)" target="_blank" rel="noopener noreferrer" class="text-white font-headline font-extrabold text-[10px] tracking-widest uppercase hover:text-secondary transition-colors" id="btn-gangster-premium">SELECCIONAR</a>
+                            <span class="material-symbols-outlined text-white/20">content_cut</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Súper Básico -->
+                <div class="bg-surface-container-low flex flex-col h-full service-card reveal reveal-delay-2">
+                    <div class="aspect-[4/5] overflow-hidden gallery-item cursor-pointer" onclick="openLightbox('img/sillas-barberia.jpeg')">
+                        <img alt="Estaciones de corte Gangster Barbershop" class="w-full h-full object-cover" src="img/sillas-barberia.jpeg" loading="lazy"/>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-headline font-bold text-xl text-white leading-tight uppercase">SÚPER BÁSICO</h4>
+                            <span class="text-white font-headline font-bold">35 PEN</span>
+                        </div>
+                        <p class="font-body text-on-surface-variant text-xs mb-8 uppercase tracking-wider">50 min • Nitidez Esencial</p>
+                        <div class="mt-auto pt-8 border-t border-outline-variant/20 flex justify-between items-center">
+                            <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20SUPER%20BASICO%20(35%20PEN)" target="_blank" rel="noopener noreferrer" class="text-white font-headline font-extrabold text-[10px] tracking-widest uppercase hover:text-secondary transition-colors" id="btn-super-basico">SELECCIONAR</a>
+                            <span class="material-symbols-outlined text-white/20">shutter_speed</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Corte Damas -->
+                <div class="bg-surface-container-low flex flex-col h-full service-card reveal reveal-delay-3">
+                    <div class="aspect-[4/5] overflow-hidden gallery-item cursor-pointer" onclick="openLightbox('img/salon-trabajo.jpeg')">
+                        <img alt="Estaciones de trabajo Gangster Barbershop" class="w-full h-full object-cover" src="img/salon-trabajo.jpeg" loading="lazy"/>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-headline font-bold text-xl text-white leading-tight uppercase">CORTE DAMAS</h4>
+                            <span class="text-white font-headline font-bold">50 PEN</span>
+                        </div>
+                        <p class="font-body text-on-surface-variant text-xs mb-8 uppercase tracking-wider">30 min • Estilismo de Precisión</p>
+                        <div class="mt-auto pt-8 border-t border-outline-variant/20 flex justify-between items-center">
+                            <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20CORTE%20DAMAS%20(50%20PEN)" target="_blank" rel="noopener noreferrer" class="text-white font-headline font-extrabold text-[10px] tracking-widest uppercase hover:text-secondary transition-colors" id="btn-corte-damas">SELECCIONAR</a>
+                            <span class="material-symbols-outlined text-white/20">female</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Category 3: Color & Técnica ─── -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal">
+            <div class="order-2 lg:order-1">
+                <h2 class="font-headline font-black text-4xl md:text-5xl text-white uppercase tracking-tighter mb-8">03. Color &amp; Técnica</h2>
+                <div class="space-y-px bg-outline-variant/20">
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20consultar%20sobre%20ONDULACIONES%20(180%20PEN)" target="_blank" rel="noopener noreferrer" class="bg-surface-container-low p-6 flex justify-between items-center group cursor-pointer hover:bg-surface-container transition-colors block" id="btn-ondulaciones">
+                        <div class="flex flex-col">
+                            <span class="text-white font-headline font-bold text-lg uppercase">Ondulaciones</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Ritual de 2h</span>
+                        </div>
+                        <span class="font-headline font-black text-2xl text-secondary group-hover:text-white transition-colors">180 PEN</span>
+                    </a>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20consultar%20sobre%20MECHAS%20O%20RAYITOS%20(230%20PEN)" target="_blank" rel="noopener noreferrer" class="bg-surface-container-low p-6 flex justify-between items-center group cursor-pointer hover:bg-surface-container transition-colors block" id="btn-mechas">
+                        <div class="flex flex-col">
+                            <span class="text-white font-headline font-bold text-lg uppercase">Mechas o Rayitos</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">3h de Cuidado Profundo</span>
+                        </div>
+                        <span class="font-headline font-black text-2xl text-secondary group-hover:text-white transition-colors">230 PEN</span>
+                    </a>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20consultar%20sobre%20PLATINADOS%20Y%20CENIZOS%20(300%20PEN)" target="_blank" rel="noopener noreferrer" class="bg-surface-container-low p-6 flex justify-between items-center group cursor-pointer hover:bg-surface-container transition-colors block" id="btn-platinados">
+                        <div class="flex flex-col">
+                            <span class="text-white font-headline font-bold text-lg uppercase">Platinados &amp; Cenizos</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">3h Alta Tecnología</span>
+                        </div>
+                        <span class="font-headline font-black text-2xl text-secondary group-hover:text-white transition-colors">300 PEN</span>
+                    </a>
+                </div>
+                <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20una%20consulta%20técnica%20de%20coloración" target="_blank" rel="noopener noreferrer" class="mt-8 border border-white text-white px-10 py-4 font-headline font-black text-[10px] tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all inline-block text-center" id="btn-consultar-tecnico">CONSULTAR TÉCNICO</a>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="relative gallery-item cursor-pointer" onclick="openLightbox('img/estaciones-spa.jpeg')">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-secondary z-10"></div>
+                    <img alt="Estaciones de tratamiento spa en Gangster Barbershop" class="w-full aspect-square object-cover" src="img/estaciones-spa.jpeg" loading="lazy"/>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Category 4: Rituales & Cuidado ─── -->
+        <section class="reveal">
+            <div class="mb-12">
+                <h2 class="font-headline font-black text-4xl md:text-5xl text-white uppercase tracking-tighter">04. Rituales &amp; Cuidado</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant/30">
+                <div class="bg-surface-container-low p-10 hover:bg-surface-container transition-all service-card">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">spa</span>
+                    <h4 class="font-headline font-bold text-xl text-white uppercase mb-2">COMBO GANGSTER</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-8">1h • Dúo Esencial</p>
+                    <span class="font-headline font-black text-2xl text-white block mb-6">55 PEN</span>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20COMBO%20GANGSTER%20(55%20PEN)" target="_blank" rel="noopener noreferrer" class="w-full py-4 border-b-2 border-outline-variant hover:border-white text-[10px] font-black uppercase tracking-[0.2em] text-white transition-all text-left block" id="btn-combo-gangster">RESERVA RÁPIDA</a>
+                </div>
+                <div class="bg-surface-container-low p-10 hover:bg-surface-container transition-all service-card">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">face</span>
+                    <h4 class="font-headline font-bold text-xl text-white uppercase mb-2">LIMPIEZA FACIAL</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-8">30 min • Ritual de Poros Profundos</p>
+                    <span class="font-headline font-black text-2xl text-white block mb-6">50 PEN</span>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20LIMPIEZA%20FACIAL%20(50%20PEN)" target="_blank" rel="noopener noreferrer" class="w-full py-4 border-b-2 border-outline-variant hover:border-white text-[10px] font-black uppercase tracking-[0.2em] text-white transition-all text-left block" id="btn-limpieza-facial">RESERVA RÁPIDA</a>
+                </div>
+                <div class="bg-surface-container-low p-10 hover:bg-surface-container transition-all service-card">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">cleaning_services</span>
+                    <h4 class="font-headline font-bold text-xl text-white uppercase mb-2">RITUAL DE BARBA</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-8">20 min • Cuidado de Barba</p>
+                    <span class="font-headline font-black text-2xl text-white block mb-6">30 PEN</span>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20RITUAL%20DE%20BARBA%20(30%20PEN)" target="_blank" rel="noopener noreferrer" class="w-full py-4 border-b-2 border-outline-variant hover:border-white text-[10px] font-black uppercase tracking-[0.2em] text-white transition-all text-left block" id="btn-ritual-barba">RESERVA RÁPIDA</a>
+                </div>
+                <div class="bg-surface-container-low p-10 hover:bg-surface-container transition-all service-card">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">brush</span>
+                    <h4 class="font-headline font-bold text-xl text-white uppercase mb-2">PIGMENTACIÓN</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-8">15 min • Cejas y Detalle</p>
+                    <span class="font-headline font-black text-2xl text-white block mb-6">25 PEN</span>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20PIGMENTACION%20(25%20PEN)" target="_blank" rel="noopener noreferrer" class="w-full py-4 border-b-2 border-outline-variant hover:border-white text-[10px] font-black uppercase tracking-[0.2em] text-white transition-all text-left block" id="btn-pigmentacion">RESERVA RÁPIDA</a>
+                </div>
+                <div class="bg-surface-container-low p-10 hover:bg-surface-container transition-all col-span-1 lg:col-span-2 service-card">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">masks</span>
+                    <h4 class="font-headline font-bold text-xl text-white uppercase mb-2">CAMUFLAJE DE CANAS</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-8">1h 30min • Recuperación de Tono Natural</p>
+                    <span class="font-headline font-black text-2xl text-white block mb-6">70 PEN</span>
+                    <a href="https://wa.me/51921751424?text=Hola%2C%20quiero%20reservar%20CAMUFLAJE%20DE%20CANAS%20(70%20PEN)" target="_blank" rel="noopener noreferrer" class="w-full py-4 border-b-2 border-outline-variant hover:border-white text-[10px] font-black uppercase tracking-[0.2em] text-white transition-all text-left block" id="btn-camuflaje">RESERVA RÁPIDA</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- GALLERY SECTION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="galeria" class="mt-32 reveal">
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+            <div class="flex items-center gap-8">
+                <h2 class="font-headline font-black text-4xl md:text-5xl text-white uppercase tracking-tighter shrink-0">Nuestro Espacio</h2>
+                <div class="h-px w-full bg-outline-variant/30"></div>
+            </div>
+            <p class="text-on-surface-variant font-body mt-4 max-w-xl">Un ambiente diseñado para que cada visita sea una experiencia. Conoce cada rincón de Gangster Barbershop.</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="gallery-item col-span-2 row-span-2 cursor-pointer reveal reveal-delay-1" onclick="openLightbox('img/fachada-exterior.jpeg')">
+                    <img src="img/fachada-exterior.jpeg" alt="Fachada exterior Gangster Barbershop Arequipa de noche" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-2" onclick="openLightbox('img/bar-cocteleria.jpeg')">
+                    <img src="img/bar-cocteleria.jpeg" alt="Bar y coctelería dentro de Gangster Barbershop" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-3" onclick="openLightbox('img/terraza-lounge.jpeg')">
+                    <img src="img/terraza-lounge.jpeg" alt="Terraza lounge para clientes" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-2" onclick="openLightbox('img/lavacabezas.jpeg')">
+                    <img src="img/lavacabezas.jpeg" alt="Lavacabezas premium con tecnología avanzada" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-3" onclick="openLightbox('img/zona-spa.jpeg')">
+                    <img src="img/zona-spa.jpeg" alt="Zona spa y tratamientos faciales" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item col-span-2 cursor-pointer reveal reveal-delay-4" onclick="openLightbox('img/recepcion.jpeg')">
+                    <img src="img/recepcion.jpeg" alt="Recepción con logo de Gangster Barbershop" class="w-full h-full object-cover aspect-[2/1]" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-1" onclick="openLightbox('img/sala-tratamientos.jpeg')">
+                    <img src="img/sala-tratamientos.jpeg" alt="Sala de tratamientos con sofá y equipamiento" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+                <div class="gallery-item cursor-pointer reveal reveal-delay-2" onclick="openLightbox('img/logo-frontal.jpeg')">
+                    <img src="img/logo-frontal.jpeg" alt="Logo Gangster Barbershop en recepción" class="w-full h-full object-cover aspect-square" loading="lazy"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ABOUT / HQ SECTION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="nosotros" class="bg-surface-container-low mt-32 py-24 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-headline font-black text-5xl md:text-6xl text-white uppercase leading-none mb-10 tracking-tighter">EST. 2024<br/>GANGSTER HQ</h2>
+                    <p class="font-body text-on-surface-variant text-lg leading-relaxed mb-8 max-w-xl">Ubicados en el corazón de la ciudad, combinamos técnicas tradicionales de barbería con una estética urbana moderna. Nuestro espacio está diseñado para quienes valoran la precisión, la privacidad y la artesanía premium.</p>
+                    <div class="space-y-4 mb-10">
+                        <a href="https://maps.google.com/?q=Calle+Amazonas+220+Arequipa" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white hover:text-secondary transition-colors group" id="link-ubicacion">
+                            <span class="material-symbols-outlined group-hover:scale-110 transition-transform">location_on</span>
+                            <span class="font-headline font-bold uppercase tracking-widest text-xs">Calle Amazonas 220</span>
+                        </a>
+                        <a href="tel:+51921751424" class="flex items-center gap-4 text-white hover:text-secondary transition-colors group" id="link-telefono">
+                            <span class="material-symbols-outlined group-hover:scale-110 transition-transform">call</span>
+                            <span class="font-headline font-bold uppercase tracking-widest text-xs">+51 921 751 424</span>
+                        </a>
+                        <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white hover:text-[#25D366] transition-colors group" id="link-whatsapp">
+                            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="group-hover:scale-110 transition-transform"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            <span class="font-headline font-bold uppercase tracking-widest text-xs">WhatsApp Directo</span>
+                        </a>
+                    </div>
+                    <!-- Social Links -->
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/gangsterbarbershoparequipa/" target="_blank" rel="noopener noreferrer" class="w-14 h-14 border border-white/20 flex items-center justify-center hover:border-secondary hover:text-secondary hover:bg-white/5 transition-all group" aria-label="Instagram de Gangster Barbershop" id="link-instagram">
+                            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/GangsterBarbershopAqp/" target="_blank" rel="noopener noreferrer" class="w-14 h-14 border border-white/20 flex items-center justify-center hover:border-secondary hover:text-secondary hover:bg-white/5 transition-all group" aria-label="Facebook de Gangster Barbershop" id="link-facebook">
+                            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative h-[500px] gallery-item cursor-pointer" onclick="openLightbox('img/logo-frontal.jpeg')">
+                    <img alt="Interior Gangster Barbershop con logo" class="w-full h-full object-cover" src="img/logo-frontal.jpeg" loading="lazy"/>
+                    <div class="absolute -bottom-8 -right-8 bg-white p-12 hidden md:block">
+                        <span class="font-headline font-black text-black text-5xl leading-none uppercase">#Respira<br/>y Sonríe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CTA SECTION -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="py-24 reveal" id="contacto">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-headline font-black text-4xl md:text-6xl text-white uppercase tracking-tighter mb-6">¿Listo para el cambio?</h2>
+            <p class="font-body text-on-surface-variant text-lg mb-12 max-w-xl mx-auto">Reserva tu cita ahora y vive la experiencia Gangster. Sin excusas, solo resultados.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" class="razor-edge-gradient text-black px-12 py-5 font-headline font-black uppercase tracking-widest text-xs hover:brightness-110 transition-all inline-flex items-center justify-center gap-3" id="cta-reservar">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    RESERVAR POR WHATSAPP
+                </a>
+                <a href="tel:+51921751424" class="border border-white/30 text-white px-12 py-5 font-headline font-black uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-all inline-flex items-center justify-center gap-3" id="cta-llamar">
+                    <span class="material-symbols-outlined text-lg">call</span>
+                    LLAMAR AHORA
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════ -->
+<footer class="bg-[#050505] w-full py-16 px-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <h2 class="text-2xl font-black text-white font-headline tracking-tighter mb-4 uppercase">GANGSTER</h2>
+                <p class="font-body text-on-surface-variant text-sm leading-relaxed mb-6">Conectate con la buena vibra del team Gangster. Barbería premium en Arequipa.</p>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/gangsterbarbershoparequipa/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-secondary hover:text-secondary transition-all text-white/50" aria-label="Instagram" id="footer-instagram">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/GangsterBarbershopAqp/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-secondary hover:text-secondary transition-all text-white/50" aria-label="Facebook" id="footer-facebook">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://wa.me/51921751424" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#25D366] hover:text-[#25D366] transition-all text-white/50" aria-label="WhatsApp" id="footer-whatsapp">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-headline font-bold text-xs text-white uppercase tracking-widest mb-6">Navegación</h3>
+                <div class="space-y-3">
+                    <a class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors" href="#servicios">Servicios</a>
+                    <a class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors" href="#galeria">Galería</a>
+                    <a class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors" href="#nosotros">Nosotros</a>
+                    <a class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors" href="#contacto">Contacto</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-headline font-bold text-xs text-white uppercase tracking-widest mb-6">Contacto</h3>
+                <div class="space-y-3">
+                    <a href="https://maps.google.com/?q=Calle+Amazonas+220+Arequipa" target="_blank" rel="noopener noreferrer" class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors">📍 Calle Amazonas 220, Arequipa</a>
+                    <a href="tel:+51921751424" class="block font-body text-sm text-on-surface-variant hover:text-white transition-colors">📞 +51 921 751 424</a>
+                    <a href="https://wa.me/51921751424" target="_blank" rel="noopener noreferrer" class="block font-body text-sm text-on-surface-variant hover:text-[#25D366] transition-colors">💬 WhatsApp</a>
+                </div>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-headline uppercase text-[10px] tracking-[0.2em] text-white/20">© 2024 GANGSTER BARBERSHOP. EL FILO DE LA NAVAJA.</p>
+            <p class="font-body text-[10px] text-white/15">Diseñado con 🖤 para Gangster</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MOBILE BOTTOM NAV -->
+<!-- ═══════════════════════════════════════════ -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 glass-dark flex justify-around items-center px-4 border-t border-white/10" style="height: 72px; padding-bottom: env(safe-area-inset-bottom);">
+    <a class="flex flex-col items-center justify-center text-white font-black" href="#servicios" id="nav-servicios">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+        <span class="font-body font-bold text-[9px] uppercase tracking-widest mt-1">Servicios</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all" href="#galeria" id="nav-galeria">
+        <span class="material-symbols-outlined">photo_library</span>
+        <span class="font-body font-bold text-[9px] uppercase tracking-widest mt-1">Galería</span>
+    </a>
+    <a class="flex flex-col items-center justify-center" href="https://wa.me/51921751424?text=Hola%20Gangster%20Barbershop%2C%20quiero%20reservar%20una%20cita" target="_blank" rel="noopener noreferrer" id="nav-reservar">
+        <div class="w-12 h-12 bg-white flex items-center justify-center rounded-full -mt-5 shadow-lg shadow-white/10">
+            <span class="material-symbols-outlined text-black text-xl" style="font-variation-settings: 'FILL' 1;">content_cut</span>
+        </div>
+        <span class="font-body font-bold text-[9px] uppercase tracking-widest mt-1 text-white">Reservar</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all" href="#nosotros" id="nav-nosotros">
+        <span class="material-symbols-outlined">storefront</span>
+        <span class="font-body font-bold text-[9px] uppercase tracking-widest mt-1">Info</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all" href="#contacto" id="nav-contacto">
+        <span class="material-symbols-outlined">call</span>
+        <span class="font-body font-bold text-[9px] uppercase tracking-widest mt-1">Contacto</span>
+    </a>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ═══════════════════════════════════════════ -->
+<script>
+    // ─── Scroll Reveal ───
+    function initReveal() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ─── Drawer ───
+    function openDrawer() {
+        document.getElementById('drawer-overlay').classList.add('active');
+        document.getElementById('drawer-panel').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+        document.getElementById('drawer-overlay').classList.remove('active');
+        document.getElementById('drawer-panel').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ─── Lightbox ───
+    function openLightbox(src) {
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeLightbox();
+            closeDrawer();
+        }
+    });
+
+    // ─── Header shrink on scroll ───
+    const header = document.getElementById('main-header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 100) {
+            header.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+        } else {
+            header.style.borderBottomColor = 'rgba(255,255,255,0.02)';
+        }
+        lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ─── Active nav highlight ───
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 200;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+    }, { passive: true });
+
+    // ─── Init ───
+    document.addEventListener('DOMContentLoaded', () => {
+        initReveal();
+    });
+</script>
+
+</body>
+</html>
